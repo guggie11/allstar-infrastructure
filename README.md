@@ -152,67 +152,22 @@ my-project/
 
 ---
 
-## Using as a GitHub Template
+## Relationship to Appbase
 
-### 1. Create your project from this template
+ALLSTAR was created from the Appbase GitHub Template at **v1.4.2**. Each repo carries the tag `v1.4.2-base` marking that starting point.
 
-Click **"Use this template"** → **"Create a new repository"** on each of the three repos:
-- `guggie11/appbase-infrastructure` → `your-org/your-project-infrastructure`
-- `guggie11/appbase-backend` → `your-org/your-project-backend`
-- `guggie11/appbase-frontend` → `your-org/your-project-frontend`
-
-### 2. Initial setup after cloning
+Backporting an upstream fix:
 
 ```bash
-# Rename Docker container/network names in docker-compose files
-sed -i 's/appbase/your-project/g' docker-compose.yml docker-compose.prod.yml
-
-# Set up secrets in your CI (GitHub → Settings → Secrets)
-# Required: DATABASE_URL, SECRET_KEY, REDIS_URL, SMTP_HOST
-```
-
-### 3. Configure environment
-
-```bash
-cp appbase-backend/.env.example appbase-backend/.env
-# Set: DATABASE_URL, SECRET_KEY, REDIS_URL, SMTP_HOST, FRONTEND_URL, CORS_ORIGINS
-```
-
-### 4. Run migrations and seed data
-
-```bash
-cd appbase-infrastructure && make up
-docker compose exec app uv run alembic upgrade head
-docker compose exec app uv run python scripts/create_superadmin.py --seed \
-    --email you@example.com --password 'ChangeMe@Str0ng1'
-```
-
-### 5. Versioning convention
-
-Appbase uses semantic versioning. When you fork:
-
-| Appbase release | Your project tag |
-|-----------------|-----------------|
-| `v1.0.0` | `v1.0.0-base` |
-| `v1.1.0` | `v1.1.0-base` (after cherry-pick) |
-
-Tag your fork immediately after creation so you know which base version you started from.
-
-### 6. Backporting upstream fixes (cherry-pick strategy)
-
-```bash
-# Add the upstream remote (one-time)
+# One-time: add the upstream remote (per repo)
 git remote add upstream https://github.com/guggie11/appbase-backend.git
 git fetch upstream
 
-# Cherry-pick a specific fix from upstream
+# Take a specific fix
 git cherry-pick <commit-sha>
-
-# Or merge a range of upstream commits
-git cherry-pick v1.0.0..v1.0.1
 ```
 
-Recommended: track upstream releases in your project's CHANGELOG so you always know your drift from the base.
+Record every backport in `CHANGELOG.md` so the drift from Appbase stays visible.
 
 ---
 
@@ -357,34 +312,7 @@ All environment variables are read from `backend/.env`. Copy `.env.example` as y
 
 ## Roadmap
 
-### v1.0.0 — Current ✅
-- [x] JWT authentication (access + refresh tokens)
-- [x] Email verification & password reset
-- [x] User management (CRUD, invite, soft delete)
-- [x] Role-based access control (RBAC)
-- [x] Dynamic menus driven by DB + role visibility
-- [x] Audit log (middleware, query, export)
-- [x] In-app notifications
-- [x] Dashboard with summary stats
-- [x] Settings panel
-- [x] Docker Compose (dev + prod)
-- [x] CI pipelines (backend + frontend)
-- [x] GitHub Template setup
-
-### v1.1.0 — In Progress 🚧
-- [ ] Multi-tenancy support
-- [ ] OAuth2 / SSO (Google, Microsoft)
-- [ ] File upload (S3-compatible)
-- [ ] Advanced dashboard widgets
-- [ ] OpenAPI client auto-update CI step
-
-### v1.2.0 — Planned 📋
-- [ ] Webhook system
-- [ ] Two-factor authentication (TOTP)
-- [ ] Dark mode
-- [ ] Internationalization (i18n)
-- [ ] Prometheus metrics endpoint
-- [ ] Helm chart for Kubernetes deployment
+Defined by the ALLSTAR PRD (not written yet).
 
 ---
 
@@ -392,13 +320,12 @@ All environment variables are read from `backend/.env`. Copy `.env.example` as y
 
 Contributions, issues, and feature requests are welcome. Please read the contribution guidelines before submitting a PR.
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feat/your-feature`
-3. Commit using conventional commits: `git commit -m "feat: add oauth2 support"`
-4. Push and open a Pull Request against `main`
-5. Ensure all CI checks pass before requesting review
+1. Branch from `dev`: `git checkout -b feature/your-feature dev`
+2. Commit using conventional commits: `git commit -m "feat(scope): add thing"`
+3. Push and open a Pull Request against `dev` (`main` only receives releases from `dev`)
+4. Ensure all CI checks pass before requesting review
 
-**Branch naming:** `feat/`, `fix/`, `docs/`, `chore/`  
+**Branch naming:** `feature/`, `fix/`, `hotfix/`  
 **Commit style:** [Conventional Commits](https://www.conventionalcommits.org/)
 
 ---
