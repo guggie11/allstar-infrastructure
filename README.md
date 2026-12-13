@@ -218,6 +218,36 @@ Access:
 - Mailpit: http://localhost:8025
 - API Docs: http://localhost:8000/docs
 
+### HTTPS (production server)
+
+`docker-compose.prod.yml` serves https://allstarinlineskate.com with nginx config
+`nginx.prod.conf`. Port 80 only answers Let's Encrypt challenges and redirects
+everything else to HTTPS; `www` and the bare IP redirect to the apex domain.
+Certificates are issued by Certbot on the host and mounted read-only.
+
+One-time setup on the server (port 80 must be free while the first certificate
+is issued, so the frontend is stopped briefly):
+
+```bash
+sudo apt-get install -y certbot
+sudo mkdir -p /var/www/certbot
+docker compose -p allstar -f docker-compose.prod.yml stop frontend
+sudo certbot certonly --standalone --cert-name allstarinlineskate.com \
+  -d allstarinlineskate.com -d www.allstarinlineskate.com \
+  --email you@example.com --agree-tos --no-eff-email
+docker compose -p allstar -f docker-compose.prod.yml up -d frontend
+
+# Renew through nginx from now on, and reload nginx after each renewal
+sudo certbot reconfigure --cert-name allstarinlineskate.com \
+  --webroot -w /var/www/certbot \
+  --deploy-hook "docker exec allstar-frontend-1 nginx -s reload"
+sudo certbot renew --dry-run
+```
+
+`certbot.timer` renews automatically. Set `COOKIE_SECURE=true` and use
+`https://allstarinlineskate.com` for `CORS_ORIGINS` and `FRONTEND_URL` in
+`allstar-backend/.env.prod`.
+
 ### Running Tests
 
 **Backend:**
