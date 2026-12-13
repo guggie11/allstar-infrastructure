@@ -33,7 +33,7 @@ services:
     environment:
       POSTGRES_DB: allstar
       POSTGRES_USER: allstar
-      POSTGRES_PASSWORD: allstar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in allstar-infrastructure/.env}
     networks:
       - allstar-net
     restart: unless-stopped
