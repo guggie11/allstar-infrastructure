@@ -23,6 +23,16 @@ services:
       - "443:443"
     volumes:
       - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - ./coming-soon:/usr/share/nginx/coming-soon:ro
+      # Basic Auth untuk dev.allstarinlineskate.com; di luar repo (lihat README).
+      # create_host_path false: compose gagal bila file belum ada, alih-alih
+      # memasang direktori kosong yang membuat dev selalu 500.
+      - type: bind
+        source: ${HTPASSWD_FILE:-/home/ubuntu/allstar-secrets/htpasswd}
+        target: /etc/nginx/htpasswd
+        read_only: true
+        bind:
+          create_host_path: false
       - /etc/letsencrypt:/etc/letsencrypt:ro
       - /var/www/certbot:/var/www/certbot:ro
     depends_on:
