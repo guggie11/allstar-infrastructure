@@ -1,29 +1,29 @@
 services:
   app:
     build:
-      context: ../appbase-backend
-      dockerfile: ../appbase-infrastructure/Dockerfile.backend
+      context: ../allstar-backend
+      dockerfile: ../allstar-infrastructure/Dockerfile.backend
     ports:
       - "8000:8000"
     env_file:
-      - ../appbase-backend/.env.prod
+      - ../allstar-backend/.env.prod
     depends_on:
       - db
       - redis
     networks:
-      - appbase-net
+      - allstar-net
     restart: unless-stopped
 
   frontend:
     build:
-      context: ../appbase-frontend
-      dockerfile: ../appbase-infrastructure/Dockerfile.frontend
+      context: ../allstar-frontend
+      dockerfile: ../allstar-infrastructure/Dockerfile.frontend
     ports:
       - "80:80"
     depends_on:
       - app
     networks:
-      - appbase-net
+      - allstar-net
     restart: unless-stopped
 
   db:
@@ -31,11 +31,11 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     environment:
-      POSTGRES_DB: appbase
-      POSTGRES_USER: appbase
-      POSTGRES_PASSWORD: appbase
+      POSTGRES_DB: allstar
+      POSTGRES_USER: allstar
+      POSTGRES_PASSWORD: allstar
     networks:
-      - appbase-net
+      - allstar-net
     restart: unless-stopped
 
   redis:
@@ -43,7 +43,7 @@ services:
     volumes:
       - redis_data:/data
     networks:
-      - appbase-net
+      - allstar-net
     restart: unless-stopped
 
 volumes:
@@ -51,5 +51,5 @@ volumes:
   redis_data:
 
 networks:
-  appbase-net:
+  allstar-net:
     driver: bridge

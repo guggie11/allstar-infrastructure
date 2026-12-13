@@ -1,10 +1,10 @@
 services:
   app:
     build:
-      context: ../appbase-backend
-      dockerfile: ../appbase-infrastructure/Dockerfile.backend
+      context: ../allstar-backend
+      dockerfile: ../allstar-infrastructure/Dockerfile.backend
     env_file:
-      - ../appbase-backend/.env
+      - ../allstar-backend/.env
     ports:
       - "8000:8000"
     depends_on:
@@ -13,25 +13,25 @@ services:
       redis:
         condition: service_healthy
     volumes:
-      - ../appbase-backend:/app
+      - ../allstar-backend:/app
     networks:
-      - appbase-net
+      - allstar-net
     restart: unless-stopped
 
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: appbase
-      POSTGRES_PASSWORD: appbase
-      POSTGRES_DB: appbase
+      POSTGRES_USER: allstar
+      POSTGRES_PASSWORD: allstar
+      POSTGRES_DB: allstar
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - appbase-net
+      - allstar-net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U appbase -d appbase"]
+      test: ["CMD-SHELL", "pg_isready -U allstar -d allstar"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -44,7 +44,7 @@ services:
     volumes:
       - redis_data:/data
     networks:
-      - appbase-net
+      - allstar-net
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -58,7 +58,7 @@ services:
       - "1025:1025"   # SMTP
       - "8025:8025"   # Web UI
     networks:
-      - appbase-net
+      - allstar-net
     restart: unless-stopped
 
 volumes:
@@ -66,5 +66,5 @@ volumes:
   redis_data:
 
 networks:
-  appbase-net:
+  allstar-net:
     driver: bridge

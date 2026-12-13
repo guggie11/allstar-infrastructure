@@ -1,11 +1,11 @@
-# Docker Compose — Appbase Local Dev
+# Docker Compose — ALLSTAR Local Dev
 
 Menjalankan stack lengkap secara lokal:
 
 | Service  | URL / Port | Keterangan |
 |----------|-----------|------------|
 | **app** (FastAPI) | http://localhost:8000 | Backend API |
-| **db** (PostgreSQL) | localhost:5432 | DB: appbase / user: appbase |
+| **db** (PostgreSQL) | localhost:5432 | DB: allstar / user: allstar |
 | **redis** | localhost:6379 | Cache + rate limit + token store |
 | **mailpit** | http://localhost:8025 | Email UI dev |
 | **mailpit SMTP** | localhost:1025 | SMTP untuk dev |
@@ -29,12 +29,12 @@ docker compose down -v
 ## Prasyarat
 
 - Docker & Docker Compose v2 terinstall
-- File `.env` di `../appbase-backend/` sudah diisi (lihat `.env.example`)
+- File `.env` di `../allstar-backend/` sudah diisi (lihat `.env.example`)
 
 ## Koneksi dari Host
 
 ```
-DATABASE_URL=postgresql+psycopg://appbase:appbase@localhost:5432/appbase
+DATABASE_URL=postgresql+psycopg://allstar:allstar@localhost:5432/allstar
 REDIS_URL=redis://localhost:6379/0
 SMTP_HOST=localhost
 SMTP_PORT=1025

@@ -1,4 +1,4 @@
-# Makefile — Appbase Infrastructure
+# Makefile — ALLSTAR Infrastructure
 
 .PHONY: up down logs ps reset
 
