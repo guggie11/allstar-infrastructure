@@ -1,13 +1,12 @@
-# Appbase
+# ALLSTAR
 
-[![CI Backend](https://github.com/guggie11/appbase-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/guggie11/appbase-backend/actions/workflows/ci.yml)
-[![CI Frontend](https://github.com/guggie11/appbase-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/guggie11/appbase-frontend/actions/workflows/ci.yml)
+[![CI Backend](https://github.com/guggie11/allstar-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/guggie11/allstar-backend/actions/workflows/ci.yml)
+[![CI Frontend](https://github.com/guggie11/allstar-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/guggie11/allstar-frontend/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue.svg)](https://github.com/guggie11/appbase-infrastructure/releases/tag/v1.0.0)
 
-**The production-ready boilerplate for internal admin applications.**
+**The app for the ALLSTAR inline skate club.**
 
-Appbase is a full-stack GitHub Template that provides everything you need to build secure, role-based internal tools — authentication, RBAC, dynamic menus, audit logs, and more — out of the box. Clone it once, ship it forever.
+ALLSTAR is built on [Appbase](https://github.com/guggie11/appbase-infrastructure) v1.4.2 (tag `v1.4.2-base`): authentication, RBAC, dynamic menus, audit logs, and notifications come from the template; club features are added on top.
 
 ---
 
@@ -17,7 +16,7 @@ Appbase is a full-stack GitHub Template that provides everything you need to bui
 |-----------|----------------|------------|
 | [Screenshot Dashboard] | [Screenshot Users] | [Screenshot Audit Logs] |
 
-> **Demo:** [appbase-demo.example.com](https://appbase-demo.example.com) *(coming soon)*
+> **Demo:** [allstar-demo.example.com](https://allstar-demo.example.com) *(coming soon)*
 
 ---
 
@@ -89,17 +88,17 @@ Appbase is a full-stack GitHub Template that provides everything you need to bui
 # 1. Clone all three repos into a shared workspace
 # Keep the folder names: the compose files reference these exact siblings.
 mkdir my-project && cd my-project
-git clone https://github.com/guggie11/appbase-infrastructure
-git clone https://github.com/guggie11/appbase-backend
-git clone https://github.com/guggie11/appbase-frontend
+git clone https://github.com/guggie11/allstar-infrastructure
+git clone https://github.com/guggie11/allstar-backend
+git clone https://github.com/guggie11/allstar-frontend
 
 # 2. Set up backend environment
-cp appbase-backend/.env.example appbase-backend/.env
+cp allstar-backend/.env.example allstar-backend/.env
 # Generate your own SECRET_KEY:
 #   python -c "import secrets; print(secrets.token_urlsafe(48))"
 
 # 3. Start the full stack
-cd appbase-infrastructure
+cd allstar-infrastructure
 make up
 
 # 4. Run database migrations
@@ -118,11 +117,11 @@ The API is now running at **http://localhost:8000** and the frontend at **http:/
 
 ## Project Structure
 
-Appbase is organized as three separate repositories that work together:
+ALLSTAR is organized as three separate repositories that work together:
 
 ```
 my-project/
-├── infrastructure/          # ← appbase-infrastructure (this repo)
+├── infrastructure/          # ← allstar-infrastructure (this repo)
 │   ├── docker-compose.yml       # Dev stack (all services)
 │   ├── docker-compose.prod.yml  # Production stack
 │   ├── Dockerfile.backend
@@ -130,7 +129,7 @@ my-project/
 │   ├── nginx.conf
 │   └── Makefile
 │
-├── backend/                 # ← appbase-backend
+├── backend/                 # ← allstar-backend
 │   ├── src/app/
 │   │   ├── api/v1/          # Route handlers (auth, users, roles, menus…)
 │   │   ├── core/            # Config, security, database session
@@ -141,7 +140,7 @@ my-project/
 │   ├── alembic/             # Migration scripts
 │   └── tests/
 │
-└── frontend/                # ← appbase-frontend
+└── frontend/                # ← allstar-frontend
     └── src/
         ├── app/             # App shell (router, providers)
         ├── pages/           # Route-level components
@@ -236,17 +235,17 @@ Run infrastructure services only (DB, Redis, Mailpit), then run backend and fron
 
 ```bash
 # Terminal 1 — infra only
-cd appbase-infrastructure
+cd allstar-infrastructure
 make infra   # starts db + redis + mailpit only
 
 # Terminal 2 — backend
-cd appbase-backend
+cd allstar-backend
 uv sync
 uv run alembic upgrade head
 uv run fastapi dev src/app/main.py
 
 # Terminal 3 — frontend
-cd appbase-frontend
+cd allstar-frontend
 pnpm install
 pnpm dev
 ```
@@ -254,7 +253,7 @@ pnpm dev
 ### Production Docker Mode
 
 ```bash
-cd appbase-infrastructure
+cd allstar-infrastructure
 make up   # builds and starts all services including app + nginx
 ```
 
@@ -268,19 +267,19 @@ Access:
 
 **Backend:**
 ```bash
-cd appbase-backend
+cd allstar-backend
 uv run pytest tests/ -v
 ```
 
 **Frontend (unit):**
 ```bash
-cd appbase-frontend
+cd allstar-frontend
 pnpm test
 ```
 
 **Frontend (E2E):**
 ```bash
-cd appbase-frontend
+cd allstar-frontend
 pnpm test:e2e
 ```
 
@@ -308,9 +307,9 @@ All environment variables are read from `backend/.env`. Copy `.env.example` as y
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `APP_NAME` | `Appbase` | Application display name |
+| `APP_NAME` | `ALLSTAR` | Application display name |
 | `DEBUG` | `False` | Enable debug mode (never `True` in production) |
-| `DATABASE_URL` | `postgresql+psycopg://appbase:appbase@localhost:5432/appbase` | PostgreSQL connection string |
+| `DATABASE_URL` | `postgresql+psycopg://allstar:allstar@localhost:5432/allstar` | PostgreSQL connection string |
 | `REDIS_URL` | `redis://localhost:6379/0` | Redis connection string |
 | `SECRET_KEY` | *(required)* | JWT signing key — generate with `openssl rand -hex 32` |
 | `ALGORITHM` | `HS256` | JWT algorithm |
