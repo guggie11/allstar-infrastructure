@@ -23,6 +23,9 @@ services:
       - "443:443"
     volumes:
       - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - ./coming-soon:/usr/share/nginx/coming-soon:ro
+      # Basic Auth untuk dev.allstarinlineskate.com; di luar repo (lihat README).
+      - ${HTPASSWD_FILE:-/home/ubuntu/allstar-secrets/htpasswd}:/etc/nginx/htpasswd:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
       - /var/www/certbot:/var/www/certbot:ro
     depends_on:

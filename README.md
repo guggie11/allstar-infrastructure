@@ -244,9 +244,36 @@ sudo certbot reconfigure --cert-name allstarinlineskate.com \
 sudo certbot renew --dry-run
 ```
 
-`certbot.timer` renews automatically. Set `COOKIE_SECURE=true` and use
-`https://allstarinlineskate.com` for `CORS_ORIGINS` and `FRONTEND_URL` in
+`certbot.timer` renews automatically. Set `COOKIE_SECURE=true` in
 `allstar-backend/.env.prod`.
+
+### Coming Soon and the development subdomain
+
+Until launch, guests on https://allstarinlineskate.com only get the static page
+in `coming-soon/` (every path, including `/api`). The full app runs on
+https://dev.allstarinlineskate.com behind HTTP Basic Auth; `/api` is left out of
+Basic Auth because the app sends its own `Authorization: Bearer` header, and the
+API is already protected by app login. The dev host sends `X-Robots-Tag: noindex`.
+
+Setup on the server:
+
+```bash
+# DNS: A record dev -> server IP. Then add dev to the certificate (no downtime):
+sudo certbot certonly --webroot -w /var/www/certbot --cert-name allstarinlineskate.com \
+  -d allstarinlineskate.com -d www.allstarinlineskate.com -d dev.allstarinlineskate.com --expand
+
+# Basic Auth file, outside the repo (override path with HTPASSWD_FILE)
+mkdir -p ~/allstar-secrets
+printf 'allstar:%s\n' "$(openssl passwd -apr1 'choose-a-password')" > ~/allstar-secrets/htpasswd
+```
+
+Use `https://dev.allstarinlineskate.com` for `CORS_ORIGINS` and `FRONTEND_URL`
+in `allstar-backend/.env.prod` so email links (invitation, password reset) open
+the app.
+
+**Launch:** point the `allstarinlineskate.com` server block back at the app
+(the dev block minus Basic Auth), and switch `CORS_ORIGINS`/`FRONTEND_URL` back
+to the apex domain.
 
 ### Running Tests
 
