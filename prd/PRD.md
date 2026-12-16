@@ -537,7 +537,7 @@ Coaches (Profil Pelatih)
 MaterialCategories (Kategori & Subkategori, v1.2)
 ├── category_id, parent_id (null = kategori), name, color, icon
 ├── maksimal 2 tingkat: parent_id hanya boleh menunjuk baris yang parent_id-nya null
-├── default_measurement (rubric/rubric_time/numeric/scale/none)
+├── default_measurement (rubric/rubric_time/rubric_count/numeric/scale/none)
 ├── default_required (bool), order_index, is_active
 
 Disciplines (Disiplin, v1.2)

@@ -22,7 +22,7 @@ Disetujui pemilik 16 Des 2026. Tiap fase: test → reviewer independen → PR �
 
 | Fase | Isi | PRD |
 |---|---|---|
-| **A1** | Kategori & subkategori: data awal 5 kategori / 23 subkategori, kelola dari aplikasi (maks. 2 tingkat, nonaktifkan bila sudah dipakai), menu Kurikulum, hak akses, peran Head Coach & Pelatih | F-13a |
+| **A1** | Kategori & subkategori: data awal 5 kategori / 28 subkategori, kelola dari aplikasi (maks. 2 tingkat, nonaktifkan bila sudah dipakai), menu Kurikulum, hak akses, peran Head Coach & Pelatih | F-13a |
 | **A2** | Disiplin (Speed, Slalom) & level (Pemula, Menengah, Mahir), kelola dari aplikasi | F-13b |
 | **A3** | Katalog & kartu materi lengkap + cara ukur (bawaan dari subkategori, dapat diubah per materi); cari & filter, nyaman di iPad | F-13 |
 | **A4** | Prasyarat ganda tanpa siklus + peta kurikulum per level & disiplin | F-13c |
