@@ -1,10 +1,17 @@
 # Product Requirements Document (PRD)
 ## Aplikasi Web Manajemen Klub Allstar Inline Skate
 
-**Versi:** 1.2  
-**Tanggal:** 15 Desember 2026  
+**Versi:** 1.3  
+**Tanggal:** 16 Desember 2026  
 **Status:** Draft  
 **Disusun oleh:** Tim Teknologi Allstar Inline Skate
+
+**Perubahan di v1.3:**
+- **Kartu materi** dirinci: tujuan, langkah, kesalahan umum & aba-aba koreksi, alat, tingkat risiko & pelindung wajib, rubrik per tingkat penguasaan (F-13)
+- **Prasyarat** boleh lebih dari satu materi dan tidak boleh melingkar; **peta kurikulum** per level dan disiplin (F-13c)
+- **Draft & persetujuan Head Coach** untuk materi baru dan perubahan materi (F-13d); peran **Head Coach** ditambahkan (§3)
+- Nilai awal: disiplin **Speed** dan **Slalom** (tanpa disiplin = *Umum*), level **Pemula / Menengah / Mahir**, video berupa **tautan** (unggah video menyusul)
+- Struktur data: `MaterialPrerequisites`, kolom kartu materi, status & persetujuan materi (§8)
 
 **Perubahan di v1.2:**
 - **Kategori kurikulum** diganti dari dua kategori (Teknik Skating / Fisik) menjadi lima kategori dengan subkategori: **Teknik; Trik; Fisik; Pemanasan, Pendinginan & Pemulihan; Tambahan/Pengayaan** (§6.3, F-13a)
@@ -54,7 +61,8 @@ Aplikasi web **Allstar Inline Skate Management System** adalah platform digital 
 | Peran | Deskripsi | Hak Akses Utama |
 |-------|-----------|-----------------|
 | **Admin / Pengurus** | Mengelola seluruh operasional klub | Full access: atlet, pelatih, kurikulum, pembayaran, konten landing page, konfigurasi sistem, laporan |
-| **Pelatih (Coach)** | Memantau dan melatih atlet | Kelola sesi latihan, tentukan materi latihan, input penilaian dan coaching notes, lihat data atlet, operasikan timing |
+| **Head Coach** (v1.3) | Pelatih kepala, penjaga standar kurikulum | Seluruh hak Pelatih, ditambah mengelola kategori/disiplin/level kurikulum dan menyetujui atau mengembalikan draft materi |
+| **Pelatih (Coach)** | Memantau dan melatih atlet | Kelola sesi latihan, tentukan materi latihan, ajukan draft materi baru, input penilaian dan coaching notes, lihat data atlet, operasikan timing |
 | **Atlet** | Anggota aktif klub | Lihat data pribadi, catatan waktu, progres kurikulum, jadwal latihan |
 | **Orang Tua** | Wali dari atlet yang masih minor | Lihat data dan progres anak, status pembayaran iuran |
 | **Calon Member** | Pendaftar baru yang belum aktif | Akses landing page dan form pendaftaran online, lacak status pendaftaran |
@@ -303,7 +311,7 @@ Karena perhitungan durasi dilakukan di ESP32 Start (master), **tidak diperlukan 
 
 ---
 
-### 6.3 Modul Master Data Trick & Materi Latihan (Baru di v1.1, kategori direvisi di v1.2)
+### 6.3 Modul Master Data Trick & Materi Latihan (Baru di v1.1, kategori v1.2, kartu materi & persetujuan v1.3)
 
 **F-13: Master Data Trick / Materi Latihan**
 - Admin dan pelatih dapat mengelola katalog materi latihan yang menjadi acuan seluruh kegiatan klub
@@ -314,12 +322,15 @@ Karena perhitungan durasi dilakukan di ESP32 Start (master), **tidak diperlukan 
   - **Level: Pemula / Menengah / Mahir** (dapat diperluas, misalnya Level 1–5)
   - **Wajib untuk naik level:** ya/tidak (bawaan mengikuti subkategori, dapat diubah per materi)
   - **Cara ukur:** rubrik, rubrik + waktu tempuh, angka (repetisi/detik/meter), atau skala 1–5 (bawaan mengikuti subkategori)
-  - Deskripsi dan tujuan latihan
+  - **Tujuan** latihan dan deskripsi singkat
   - Instruksi pelaksanaan langkah demi langkah
-  - Media pendukung: foto atau tautan video referensi
-  - Kriteria penilaian / indikator keberhasilan
-  - Estimasi durasi latihan
-  - Materi prasyarat (materi lain yang sebaiknya dikuasai lebih dulu)
+  - **Kesalahan umum & aba-aba koreksi** (v1.3): pasangan "kesalahan → aba-aba" yang diucapkan pelatih di lapangan
+  - Media pendukung: tautan video referensi (mis. YouTube) dan foto. Unggah video langsung menyusul di versi berikutnya
+  - **Alat** yang dibutuhkan (mis. cone, tali, matras)
+  - **Tingkat risiko** (rendah/sedang/tinggi) dan **pelindung wajib** (helm, pelindung lutut, siku, pergelangan)
+  - **Rubrik**: kriteria untuk tiap tingkat penguasaan *Belum Bisa / Dalam Proses / Cukup Baik / Mahir*, atau target angka untuk materi berukuran angka
+  - Estimasi durasi latihan, repetisi/set standar
+  - Materi prasyarat (lihat F-13c)
 
 **F-13a: Kategori Kurikulum (v1.2)**
 
@@ -340,6 +351,24 @@ Aturan:
 - **Mental dinilai tetapi tidak menjadi syarat naik level** (bawaan), karena sebagian besar atlet adalah anak-anak.
 - **Taktik lomba** ditujukan untuk level Menengah ke atas dan disiplin Speed.
 - Kategori *Tambahan / Pengayaan* **berbeda** dengan penanda "materi tambahan saat sesi" (F-20): F-20 adalah penanda untuk materi kategori apa pun yang diberikan di luar jadwal.
+
+**F-13b: Disiplin & Level (v1.3)**
+- Disiplin awal: **Speed** dan **Slalom**. Materi tanpa disiplin berarti **Umum** (berlaku untuk semua disiplin)
+- Level awal: **Pemula, Menengah, Mahir** (urutan menentukan jenjang)
+- Disiplin dan level dikelola Admin/Head Coach dari aplikasi: tambah, ganti nama, ubah urutan, nonaktifkan. Yang masih dipakai materi tidak dapat dihapus, hanya dinonaktifkan
+
+**F-13c: Prasyarat & Peta Kurikulum (v1.3)**
+- Satu materi boleh punya **beberapa** prasyarat
+- Sistem menolak prasyarat yang **melingkar** (A butuh B, B butuh A) dan prasyarat ke materi di level yang lebih tinggi
+- **Peta kurikulum**: tampilan jalur materi per level dan disiplin, dengan garis prasyarat, sehingga terlihat urutan yang harus dikuasai atlet
+
+**F-13d: Draft & Persetujuan Head Coach (v1.3)**
+- Materi baru dan perubahan materi dari Pelatih berstatus **Draft**, lalu diajukan untuk ditinjau
+- Head Coach memilih **Setujui** (materi aktif) atau **Kembalikan** dengan catatan wajib
+- Perubahan pada materi yang sudah aktif tidak mengubah versi aktif sampai disetujui
+- Hanya materi **Aktif** yang dapat dipakai di sesi, paket, dan penilaian, serta terlihat oleh atlet
+- Head Coach mendapat notifikasi saat ada draft baru; pelatih pengaju mendapat notifikasi hasilnya
+- Admin/Head Coach yang membuat materi sendiri dapat langsung mengaktifkannya
 
 **F-14: Pengelompokan Berjenjang**
 - Materi dikelompokkan berdasarkan kategori, subkategori, disiplin, dan level sehingga membentuk kurikulum bertingkat
@@ -517,8 +546,15 @@ Disciplines (Disiplin, v1.2)
 TrainingMaterials (Master Trick & Materi Latihan)
 ├── material_id, name, category_id (subkategori)
 ├── level_id, objective, description, instructions, media_url
-├── success_criteria, estimated_duration, prerequisite_material_id
+├── success_criteria, estimated_duration
 ├── measurement_type, is_required (v1.2)
+├── common_mistakes [{mistake, cue}], equipment, risk_level, protective_gear,
+│   rubric (per tingkat penguasaan), repetitions (v1.3)
+├── status (draft/in_review/active/inactive), submitted_by, reviewed_by,
+│   reviewed_at, review_note, pending_changes (v1.3)
+
+MaterialPrerequisites (v1.3, menggantikan prerequisite_material_id)
+├── material_id, prerequisite_id   (tanpa siklus, prasyarat tidak di level lebih tinggi)
 
 MaterialDisciplines (v1.2)
 ├── material_id, discipline_id   (tanpa baris = Umum)

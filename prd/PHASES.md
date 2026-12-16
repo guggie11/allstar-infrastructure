@@ -1,6 +1,6 @@
 # Rencana Fase — Allstar Inline Skate Management System
 
-Turunan dari [`PRD.md`](PRD.md) (v1.2, 15 Des 2026).
+Turunan dari [`PRD.md`](PRD.md) (v1.3, 16 Des 2026).
 Status: **Draft untuk disetujui pemilik.** Urutan fase mengikuti ketergantungan data:
 sebuah fase hanya memakai tabel yang sudah dibuat fase sebelumnya.
 
@@ -15,6 +15,20 @@ Aplikasi dibangun dari template Appbase v1.4.2 (FastAPI + PostgreSQL + React). Y
 - Produksi HTTPS: `allstarinlineskate.com` = Coming Soon (hitung mundur ke 1 Jan 2027), aplikasi di `dev.allstarinlineskate.com` (Basic Auth).
 
 Belum ada sama sekali: data atlet, kurikulum, sesi, penilaian, timing, pembayaran, CMS landing.
+
+## Fokus saat ini: Kurikulum (domain Coach)
+
+Disetujui pemilik 16 Des 2026. Tiap fase: test → reviewer independen → PR → deploy ke `dev` → dicoba pemilik → fase berikutnya.
+
+| Fase | Isi | PRD |
+|---|---|---|
+| **A1** | Kategori & subkategori: data awal 5 kategori / 23 subkategori, kelola dari aplikasi (maks. 2 tingkat, nonaktifkan bila sudah dipakai), menu Kurikulum, hak akses, peran Head Coach & Pelatih | F-13a |
+| **A2** | Disiplin (Speed, Slalom) & level (Pemula, Menengah, Mahir), kelola dari aplikasi | F-13b |
+| **A3** | Katalog & kartu materi lengkap + cara ukur (bawaan dari subkategori, dapat diubah per materi); cari & filter, nyaman di iPad | F-13 |
+| **A4** | Prasyarat ganda tanpa siklus + peta kurikulum per level & disiplin | F-13c |
+| **A5** | Draft & persetujuan Head Coach, notifikasi | F-13d |
+
+Di luar fase A (menyusul): unggah video, paket & program latihan (F-15), penguasaan & naik level (butuh sesi dan penilaian).
 
 ## Ringkasan fase
 
