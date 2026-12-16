@@ -11,6 +11,15 @@ Penomoran: **minor** (1.1 → 1.2) untuk penambahan/revisi fitur; **mayor** (1.x
 
 ---
 
+## v1.3 — 16 Desember 2026
+- Kartu materi dirinci (F-13): tujuan, kesalahan umum & aba-aba koreksi, alat, tingkat risiko & pelindung wajib, rubrik per tingkat penguasaan, repetisi.
+- F-13b Disiplin & Level: nilai awal Speed, Slalom (tanpa disiplin = Umum); Pemula, Menengah, Mahir.
+- F-13c Prasyarat ganda tanpa siklus dan peta kurikulum.
+- F-13d Draft & persetujuan Head Coach; peran Head Coach ditambahkan di §3.
+- Video berupa tautan dulu; unggah video menyusul.
+- Struktur data: `MaterialPrerequisites` menggantikan `prerequisite_material_id`; kolom kartu materi dan status persetujuan.
+- Arsip: [`versions/PRD_v1.2.md`](versions/PRD_v1.2.md).
+
 ## v1.2 — 15 Desember 2026
 - Kategori kurikulum menjadi lima: **Teknik; Trik; Fisik; Pemanasan, Pendinginan & Pemulihan; Tambahan/Pengayaan**, masing-masing dengan subkategori (F-13a baru).
   - *Teknik* menggabungkan usulan Dasar & Keselamatan, Teknik, Mental, serta Taktik & Lomba (keputusan pemilik).
