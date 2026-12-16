@@ -7,7 +7,7 @@
 **Disusun oleh:** Tim Teknologi Allstar Inline Skate
 
 **Perubahan di v1.2:**
-- **Kategori kurikulum** diganti dari dua kategori (Teknik Skating / Fisik) menjadi lima kategori dengan subkategori: **Teknik, Trik, Fisik, Pemanasan/Pendinginan/Pemulihan, Tambahan/Pengayaan** (§6.3, F-13a)
+- **Kategori kurikulum** diganti dari dua kategori (Teknik Skating / Fisik) menjadi lima kategori dengan subkategori: **Teknik, Trik, Fisik, Pemanasan, Pendinginan & Pemulihan, Tambahan/Pengayaan** (§6.3, F-13a)
 - Penambahan atribut materi: **disiplin**, **cara ukur** (per subkategori), dan penanda **wajib untuk naik level** (per materi)
 - Struktur data kurikulum diperbarui: `MaterialCategories`, `Disciplines`, `MaterialDisciplines` (§8)
 
@@ -328,7 +328,7 @@ Kurikulum memakai **lima kategori**, masing-masing berisi subkategori. Struktur 
 | Kategori | Subkategori | Cara ukur bawaan | Wajib naik level (bawaan) |
 |---|---|---|---|
 | **Teknik** | Posisi & keseimbangan; Jatuh & bangun aman; Pengereman; Dorongan & meluncur; Meluncur mundur; Belok & crossover; Transisi; Start; Taktik lomba; Mental | Rubrik. *Start* dan *Taktik lomba*: rubrik + waktu tempuh. *Mental*: skala 1–5 | Ya, kecuali subkategori *Mental* |
-| **Trik** | Slalom cone; Lompatan; Sliding | Rubrik + jumlah cone/percobaan berhasil | Ya, untuk disiplin terkait |
+| **Trik** | Slalom cone; Lompatan; Sliding | Rubrik + jumlah cone/percobaan berhasil | Ya, hanya bagi atlet di disiplin yang sama dengan materinya (mis. trik slalom wajib untuk atlet Slalom, tidak untuk atlet Speed) |
 | **Fisik** | Kekuatan; Daya ledak; Daya tahan; Kecepatan & sprint; Kelincahan; Keseimbangan & koordinasi; Kelenturan | Angka (repetisi, detik, meter). *Kecepatan & sprint* dapat diukur dengan timing ESP32 | Ya, dengan target angka per level |
 | **Pemanasan, Pendinginan & Pemulihan** | Pemanasan dinamis; Peregangan; Pendinginan; Pemulihan | Tidak dinilai | Tidak (dipakai sebagai pembuka/penutup template sesi) |
 | **Tambahan / Pengayaan** | Perawatan perlengkapan; Gizi & hidrasi; Peraturan lomba; Materi tamu/workshop | Tidak dinilai (cukup dicatat ikut) | Tidak |
@@ -420,7 +420,7 @@ Aturan:
 
 **F-24: Catatan Pelatih**
 - Pelatih dapat menulis catatan tekstual per atlet per sesi latihan, terpisah dari penilaian per materi
-- Catatan dapat dikategorikan: teknis, fisik, mental, atau umum
+- Catatan dapat dikategorikan: teknis, fisik, mental, atau umum. Kategori catatan ini **terpisah** dari kategori kurikulum (F-13a) dan tidak merujuk ke `MaterialCategories`
 - Atlet dan orang tua dapat membaca catatan yang ditujukan untuk mereka
 - Pelatih dapat menandai catatan sebagai privat (hanya terlihat oleh pelatih dan admin)
 
@@ -507,6 +507,7 @@ Coaches (Profil Pelatih)
 
 MaterialCategories (Kategori & Subkategori, v1.2)
 ├── category_id, parent_id (null = kategori), name, color, icon
+├── maksimal 2 tingkat: parent_id hanya boleh menunjuk baris yang parent_id-nya null
 ├── default_measurement (rubric/rubric_time/numeric/scale/none)
 ├── default_required (bool), order_index, is_active
 
@@ -515,7 +516,7 @@ Disciplines (Disiplin, v1.2)
 
 TrainingMaterials (Master Trick & Materi Latihan)
 ├── material_id, name, category_id (subkategori)
-├── level_id, description, instructions, media_url
+├── level_id, objective, description, instructions, media_url
 ├── success_criteria, estimated_duration, prerequisite_material_id
 ├── measurement_type, is_required (v1.2)
 
@@ -554,7 +555,7 @@ LapRecords (Catatan Waktu)
 
 CoachingNotes (Catatan Pelatih)
 ├── note_id, member_id, session_id, coach_id
-├── category, content, is_private, created_at
+├── category (teknis/fisik/mental/umum; bukan MaterialCategories), content, is_private, created_at
 
 PaymentRecords (Pembayaran)
 ├── payment_id, member_id, type, amount
@@ -700,7 +701,7 @@ Orang tua login
 - Manajemen konten landing page dari dashboard admin
 - Manajemen member, atlet, dan akun pengguna
 - Pendaftaran calon member secara online
-- Master data trick dan materi latihan berjenjang (teknik dan fisik)
+- Master data trick dan materi latihan berjenjang dengan lima kategori (Teknik, Trik, Fisik, Pemanasan, Pendinginan & Pemulihan, Tambahan/Pengayaan)
 - Paket latihan siap pakai
 - Manajemen sesi latihan dengan penentuan materi, dan absensi
 - Pencatatan hasil latihan per materi per atlet oleh pelatih

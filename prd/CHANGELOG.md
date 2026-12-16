@@ -12,9 +12,11 @@ Penomoran: **minor** (1.1 → 1.2) untuk penambahan/revisi fitur; **mayor** (1.x
 ---
 
 ## v1.2 — 15 Desember 2026
-- Kategori kurikulum menjadi lima: **Teknik, Trik, Fisik, Pemanasan/Pendinginan/Pemulihan, Tambahan/Pengayaan**, masing-masing dengan subkategori (F-13a baru).
+- Kategori kurikulum menjadi lima: **Teknik, Trik, Fisik, Pemanasan, Pendinginan & Pemulihan, Tambahan/Pengayaan**, masing-masing dengan subkategori (F-13a baru).
   - *Teknik* menggabungkan usulan Dasar & Keselamatan, Teknik, Mental, serta Taktik & Lomba (keputusan pemilik).
-- Atribut materi baru: disiplin, cara ukur, wajib untuk naik level.
+- Atribut materi baru: disiplin, cara ukur, wajib untuk naik level, tujuan latihan (`objective`).
+- Diperjelas: materi Trik wajib hanya bagi atlet di disiplin yang sama; kategori catatan pelatih (F-24) terpisah dari kategori kurikulum; kategori maksimal 2 tingkat.
+- Lingkup MVP (§12) disesuaikan dengan lima kategori.
 - Struktur data: `MaterialCategories`, `Disciplines`, `MaterialDisciplines`; `TrainingMaterials.category` menjadi `category_id`, ditambah `measurement_type` dan `is_required`.
 - Arsip: [`versions/PRD_v1.1.md`](versions/PRD_v1.1.md).
 
