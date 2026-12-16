@@ -7,7 +7,7 @@
 **Disusun oleh:** Tim Teknologi Allstar Inline Skate
 
 **Perubahan di v1.2:**
-- **Kategori kurikulum** diganti dari dua kategori (Teknik Skating / Fisik) menjadi lima kategori dengan subkategori: **Teknik, Trik, Fisik, Pemanasan, Pendinginan & Pemulihan, Tambahan/Pengayaan** (§6.3, F-13a)
+- **Kategori kurikulum** diganti dari dua kategori (Teknik Skating / Fisik) menjadi lima kategori dengan subkategori: **Teknik; Trik; Fisik; Pemanasan, Pendinginan & Pemulihan; Tambahan/Pengayaan** (§6.3, F-13a)
 - Penambahan atribut materi: **disiplin**, **cara ukur** (per subkategori), dan penanda **wajib untuk naik level** (per materi)
 - Struktur data kurikulum diperbarui: `MaterialCategories`, `Disciplines`, `MaterialDisciplines` (§8)
 
@@ -701,7 +701,7 @@ Orang tua login
 - Manajemen konten landing page dari dashboard admin
 - Manajemen member, atlet, dan akun pengguna
 - Pendaftaran calon member secara online
-- Master data trick dan materi latihan berjenjang dengan lima kategori (Teknik, Trik, Fisik, Pemanasan, Pendinginan & Pemulihan, Tambahan/Pengayaan)
+- Master data trick dan materi latihan berjenjang dengan lima kategori (Teknik; Trik; Fisik; Pemanasan, Pendinginan & Pemulihan; Tambahan/Pengayaan)
 - Paket latihan siap pakai
 - Manajemen sesi latihan dengan penentuan materi, dan absensi
 - Pencatatan hasil latihan per materi per atlet oleh pelatih

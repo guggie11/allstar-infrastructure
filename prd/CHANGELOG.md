@@ -12,7 +12,7 @@ Penomoran: **minor** (1.1 → 1.2) untuk penambahan/revisi fitur; **mayor** (1.x
 ---
 
 ## v1.2 — 15 Desember 2026
-- Kategori kurikulum menjadi lima: **Teknik, Trik, Fisik, Pemanasan, Pendinginan & Pemulihan, Tambahan/Pengayaan**, masing-masing dengan subkategori (F-13a baru).
+- Kategori kurikulum menjadi lima: **Teknik; Trik; Fisik; Pemanasan, Pendinginan & Pemulihan; Tambahan/Pengayaan**, masing-masing dengan subkategori (F-13a baru).
   - *Teknik* menggabungkan usulan Dasar & Keselamatan, Teknik, Mental, serta Taktik & Lomba (keputusan pemilik).
 - Atribut materi baru: disiplin, cara ukur, wajib untuk naik level, tujuan latihan (`objective`).
 - Diperjelas: materi Trik wajib hanya bagi atlet di disiplin yang sama; kategori catatan pelatih (F-24) terpisah dari kategori kurikulum; kategori maksimal 2 tingkat.

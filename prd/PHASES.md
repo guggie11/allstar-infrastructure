@@ -66,7 +66,7 @@ Fase 8 bisa dimulai paralel (sisi server) begitu fase 3 selesai, tetapi uji nyat
 **Tujuan:** materi latihan terstandar dan berjenjang.
 
 - `material_levels` (Pemula/Menengah/Mahir, bisa diperluas ke Level 1–5).
-- Kategori & subkategori kurikulum sesuai PRD F-13a (Teknik, Trik, Fisik, Pemanasan, Pendinginan & Pemulihan, Tambahan/Pengayaan) dan daftar disiplin.
+- Kategori & subkategori kurikulum sesuai PRD F-13a (Teknik; Trik; Fisik; Pemanasan, Pendinginan & Pemulihan; Tambahan/Pengayaan) dan daftar disiplin.
 - `training_materials`: subkategori, disiplin, level, cara ukur, deskripsi, instruksi langkah, media (foto/tautan video), kriteria keberhasilan, estimasi durasi, prasyarat, penanda **wajib** untuk naik level.
 - `training_packages` + urutan item.
 - Level kurikulum saat ini di profil atlet.
