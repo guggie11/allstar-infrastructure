@@ -1,10 +1,17 @@
 # Product Requirements Document (PRD)
 ## Aplikasi Web Manajemen Klub Allstar Inline Skate
 
-**Versi:** 1.3  
-**Tanggal:** 16 Desember 2026  
+**Versi:** 1.4  
+**Tanggal:** 17 Desember 2026  
 **Status:** Draft  
 **Disusun oleh:** Tim Teknologi Allstar Inline Skate
+
+**Perubahan di v1.4:**
+- **Disiplin** diganti menjadi **Beginner, Classic Slalom, Speed Slalom, Battle Slide** (F-13b), mengikuti desain v3
+- **Level dua lapis**: *tingkat* kurikulum (Pemula / Menengah / Mahir) dan *level kelas* (Swift, Canopus 1–3, Sirius) yang masing-masing terikat ke satu tingkat (F-13b)
+- Modul baru **Pelatihan** (§6.3b): Master data pelatihan (F-31), Kelola pelatihan (F-32), Pelatihan studio (F-33)
+- Pengelolaan kategori kurikulum dipindah ke **Master data → Kurikulum**; halaman *Kurikulum* dipakai untuk materi
+- Harga program/level menunggu modul Keuangan
 
 **Perubahan di v1.3:**
 - **Kartu materi** dirinci: tujuan, langkah, kesalahan umum & aba-aba koreksi, alat, tingkat risiko & pelindung wajib, rubrik per tingkat penguasaan (F-13)
@@ -352,10 +359,12 @@ Aturan:
 - **Taktik lomba** ditujukan untuk level Menengah ke atas dan disiplin Speed.
 - Kategori *Tambahan / Pengayaan* **berbeda** dengan penanda "materi tambahan saat sesi" (F-20): F-20 adalah penanda untuk materi kategori apa pun yang diberikan di luar jadwal.
 
-**F-13b: Disiplin & Level (v1.3)**
-- Disiplin awal: **Speed** dan **Slalom**. Materi tanpa disiplin berarti **Umum** (berlaku untuk semua disiplin)
-- Level awal: **Pemula, Menengah, Mahir** (urutan menentukan jenjang)
-- Disiplin dan level dikelola Admin/Head Coach dari aplikasi: tambah, ganti nama, ubah urutan, nonaktifkan. Yang masih dipakai materi tidak dapat dihapus, hanya dinonaktifkan
+**F-13b: Disiplin & Level (v1.3, direvisi v1.4)**
+- Disiplin awal: **Beginner, Classic Slalom, Speed Slalom, Battle Slide**. Materi tanpa disiplin berarti **Umum** (berlaku untuk semua disiplin). Di aplikasi disebut *Disiplin* supaya tidak tertukar dengan kategori kurikulum
+- **Tingkat** kurikulum: **Pemula, Menengah, Mahir** (urutan menentukan jenjang). Materi diberi tingkat
+- **Level kelas** berada di bawah satu tingkat: **Swift** (Pemula); **Canopus 1, Canopus 2, Canopus 3** (Menengah); **Sirius** (Mahir). Nomor L1–L5 mengikuti urutan, bukan disimpan. Desain v3 menyebut kelompok tingkat ini Beginner / Elite / Pro
+- Pelatihan studio menyaring materi berdasarkan tingkat dan disiplin dari level kelas yang dipilih
+- Disiplin, tingkat, dan level kelas dikelola manajemen dari *Master data*: tambah, ganti nama, ubah urutan, nonaktifkan. Yang masih dipakai tidak dapat dihapus, hanya dinonaktifkan
 
 **F-13c: Prasyarat & Peta Kurikulum (v1.3)**
 - Satu materi boleh punya **beberapa** prasyarat
@@ -381,6 +390,29 @@ Aturan:
 - Pelatih dapat memilih paket saat membuat jadwal agar tidak perlu memilih materi satu per satu
 
 ---
+
+### 6.3b Modul Pelatihan (v1.4)
+
+**F-31: Master Data Pelatihan**
+- Halaman *Master data* bertab: **Kurikulum** (kategori & subkategori, F-13a), **Program**, **Level** (tingkat & level kelas), **Disiplin**, **Tempat**
+- **Program**: nama, jenis (Rutin / Privat / Musiman / Event), deskripsi, dan **slot jadwal** terstruktur (hari, jam mulai–selesai, tempat, berlaku untuk level kelas tertentu atau semua level). Slot dipakai Pelatihan studio untuk membuat sesi
+- **Level kelas**: nama, tingkat, kapasitas, coach utama (pengguna berperan Pelatih/Head Coach), disiplin (satu atau lebih), keterangan
+- **Tempat**: nama, alamat, catatan
+- Aturan seragam: nama unik (tanpa membedakan huruf besar), urutan dapat diatur, data yang dipakai hanya dapat dinonaktifkan
+- Hanya manajemen yang melihat menu ini. Iuran program menunggu modul Keuangan
+
+**F-32: Kelola Pelatihan**
+- Tangga level kelas per tingkat beserta kapasitas, coach utama, disiplin, dan program & jadwal
+- **Syarat naik level** per level kelas: kehadiran minimal (%), seluruh materi wajib tingkatnya *Mahir*, masa minimal di level (bulan), lulus uji level
+- Ringkasan: program aktif, kapasitas. Angka yang bergantung pada data atlet (terisi, siap naik level) tampil "—" sampai modul Anggota & Penilaian tersedia
+
+**F-33: Pelatihan Studio**
+- Head Coach menyusun **rencana latihan bulanan** untuk satu level kelas dan satu program
+- Wizard 3 langkah: (1) level, program, bulan; (2) sesi & materi; (3) review & terbitkan
+- Sesi dibuat otomatis dari slot jadwal program di bulan itu; dapat ditambah/dihapus manual
+- Tiap sesi berisi materi berurutan dengan menit; total dibandingkan dengan durasi slot. Coach bertugas dipilih per sesi
+- Pustaka kurikulum hanya menampilkan materi **aktif** yang sesuai tingkat dan disiplin level kelas
+- Status rencana: Draft → Terbit. Draft tersimpan otomatis
 
 ### 6.4 Modul Sesi Latihan & Penjadwalan
 
@@ -559,7 +591,30 @@ MaterialPrerequisites (v1.3, menggantikan prerequisite_material_id)
 MaterialDisciplines (v1.2)
 ├── material_id, discipline_id   (tanpa baris = Umum)
 
-MaterialLevels (Jenjang)
+TrainingDisciplines (v1.4)
+├── id, name, color, description, order_index, is_active
+
+TrainingTiers (Tingkat, v1.4; menggantikan MaterialLevels)
+├── id, name, color, description, order_index, is_active
+
+ClassLevels (Level kelas, v1.4)
+├── id, tier_id, name, capacity, head_coach_id, description, order_index, is_active
+├── min_attendance_pct, min_months, requires_test        (F-32)
+└── ClassLevelDisciplines: class_level_id, discipline_id
+
+Venues (Tempat, v1.4)
+├── id, name, address, notes, order_index, is_active
+
+Programs (v1.4)
+├── id, name, kind (regular/private/seasonal/event), description, order_index, is_active
+└── ProgramSlots: program_id, weekday, start_time, end_time, venue_id, class_level_id (null = semua level)
+
+TrainingPlans (Rencana bulanan, v1.4)
+├── id, class_level_id, program_id, month, status (draft/published), created_by
+└── PlanSessions: plan_id, date, start_time, end_time, venue_id, coach_id
+    └── PlanSessionItems: session_id, material_id, minutes, order_index
+
+MaterialLevels (Jenjang; digantikan TrainingTiers sejak v1.4)
 ├── level_id, name, order_index, description
 
 TrainingPackages (Paket Materi)
