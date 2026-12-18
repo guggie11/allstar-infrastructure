@@ -454,6 +454,15 @@ a:focus-visible {
   }
 }
 
+/* Layar sentuh: baris daftar isi setinggi 40 px (desain 1440 tidak berubah). */
+@media (pointer: coarse) {
+  .lp-toc__link {
+    min-height: 40px;
+    box-sizing: border-box;
+    align-items: center;
+  }
+}
+
 @media print {
   .lp-aside,
   .lp-top-nav,
