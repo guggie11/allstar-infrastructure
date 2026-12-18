@@ -1,0 +1,490 @@
+/* Kebijakan privasi dan ketentuan layanan: design v4 papan 11-12. Nilai diambil
+   dari file desain (design/versions/v4/). Dipakai oleh privacy-policy.html dan
+   terms-of-service.html. Font di-host sendiri, sama dengan coming soon. */
+
+@font-face {
+  font-family: 'Anton';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/anton-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-var.woff2') format('woff2');
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+}
+.lp {
+  background: #ebe8e2;
+  color: #0e0e0e;
+  font-family: Archivo, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+a:hover,
+.lp-toc__link:hover {
+  color: #a3141a;
+}
+a:focus-visible {
+  outline: 2px solid #0e0e0e;
+  outline-offset: 2px;
+}
+.lp-head a:focus-visible,
+.lp-gist__item a:focus-visible,
+.lp-other:focus-visible {
+  outline-color: #ebe8e2;
+}
+
+.lp-wrap {
+  max-width: 1440px;
+  margin: 0px auto;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.lp-head {
+  background: rgb(14, 14, 14);
+  color: rgb(235, 232, 226);
+}
+.lp-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding: 16px 40px;
+  border-bottom: 1px solid rgba(235, 232, 226, 0.25);
+}
+.lp-logo {
+  display: inline-flex;
+}
+.lp-logo__img {
+  display: block;
+  height: 52px;
+  width: auto;
+}
+.lp-top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0px 32px;
+}
+.lp-top-nav__link {
+  font-size: 11px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: rgb(235, 232, 226);
+}
+.lp-login {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0px 20px;
+  border: 1px solid rgba(235, 232, 226, 0.5);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: rgb(235, 232, 226);
+}
+.lp-hero {
+  padding: 48px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.lp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lp-tab.lp-tab--on {
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  background: rgb(235, 232, 226);
+  color: rgb(14, 14, 14);
+}
+.lp-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  border: 1px solid rgba(235, 232, 226, 0.4);
+  color: rgb(235, 232, 226);
+}
+.lp-title {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lp-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgb(169, 165, 156);
+}
+.lp-h1 {
+  margin: 0px;
+  font-family: Anton, "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 104px;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.lp-meta {
+  margin: 0px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(235, 232, 226, 0.25);
+}
+.lp-meta__k {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgb(169, 165, 156);
+}
+.lp-meta__v {
+  margin: 6px 0px 0px;
+  font-size: 15px;
+}
+.lp-draft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  border: 2px solid rgb(212, 34, 26);
+  padding: 14px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lp-draft__tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgb(255, 255, 255);
+  background: rgb(212, 34, 26);
+  padding: 4px 8px;
+}
+.lp-draft__text {
+  flex: 1 1 400px;
+}
+.lp-fill {
+  background: rgb(243, 220, 140);
+  color: rgb(14, 14, 14);
+  padding: 0px 4px;
+}
+.lp-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+.lp-aside {
+  flex: 0 1 300px;
+  position: sticky;
+  top: 24px;
+  max-height: calc(-48px + 100vh);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 24px;
+  background: rgb(227, 224, 216);
+}
+.lp-aside__title {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgb(85, 82, 76);
+  margin-bottom: 10px;
+}
+.lp-toc {
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+}
+.lp-toc__link {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(216, 212, 203);
+}
+.lp-toc__no {
+  flex: 0 0 auto;
+  width: 22px;
+  font-weight: 600;
+  color: rgb(212, 34, 26);
+}
+.lp-other {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  min-height: 48px;
+  padding: 0px 16px;
+  background: rgb(14, 14, 14);
+  color: rgb(235, 232, 226);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+.lp-main {
+  flex: 999 1 640px;
+  min-width: 0px;
+  padding: 0px 40px 40px;
+  box-sizing: border-box;
+}
+.lp-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 8px 0px 36px;
+}
+.lp-p {
+  margin: 0px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgb(42, 41, 38);
+  max-width: 720px;
+}
+.lp-gist {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 40px;
+}
+.lp-gist__title {
+  margin: 0px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+.lp-gist__list {
+  list-style: none;
+  margin: 0px;
+  padding: 0px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+.lp-gist__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  background: rgb(14, 14, 14);
+  color: rgb(235, 232, 226);
+}
+.lp-gist__no {
+  font-family: Anton, "Arial Narrow", Impact, sans-serif;
+  font-size: 22px;
+  color: rgb(212, 34, 26);
+}
+.lp-gist__text {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.lp-gist__link {
+  margin-top: auto;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgb(235, 232, 226);
+}
+.lp-sec {
+  scroll-margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 40px 0px;
+  border-top: 1px solid rgb(14, 14, 14);
+}
+.lp-sec__head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.lp-sec__no {
+  font-family: Anton, "Arial Narrow", Impact, sans-serif;
+  font-size: 44px;
+  line-height: 1;
+  color: rgb(212, 34, 26);
+}
+.lp-h2 {
+  margin: 0px;
+  font-family: Anton, "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.lp-ul {
+  margin: 0px;
+  padding: 0px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+}
+.lp-li {
+  display: flex;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgb(42, 41, 38);
+}
+.lp-li__dash {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 2px;
+  background: rgb(212, 34, 26);
+  margin-top: 13px;
+}
+.lp-defs {
+  border-top: 2px solid rgb(14, 14, 14);
+  max-width: 760px;
+}
+.lp-def {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 14px 0px;
+  border-bottom: 1px solid rgb(207, 203, 194);
+}
+.lp-def__k {
+  flex: 0 0 200px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.lp-def__v {
+  flex: 1 1 320px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgb(42, 41, 38);
+}
+.lp-a {
+  color: rgb(163, 20, 26);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lp-code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.92em;
+  background: rgb(224, 221, 213);
+  padding: 1px 5px;
+}
+.lp-strong {
+  font-weight: 600;
+}
+.lp-nowrap {
+  white-space: nowrap;
+}
+.lp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 40px;
+  padding: 24px;
+  border-top: 1px solid rgb(14, 14, 14);
+}
+.lp-foot__logo {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+.lp-foot__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0px 28px;
+}
+.lp-foot__link {
+  font-size: 11px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+.lp-foot__copy {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgb(85, 82, 76);
+}
+
+/* Tablet dan HP (dari desain). */
+@media (max-width: 1023px) {
+  .lp-aside {
+    position: static;
+    flex-basis: 100%;
+    max-height: none;
+  }
+  .lp-hero {
+    padding: 32px 24px;
+  }
+  .lp-wrap {
+    padding: 12px;
+  }
+  .lp-main {
+    padding: 0 24px 24px;
+  }
+}
+@media (max-width: 640px) {
+  .lp-h1 {
+    font-size: 56px;
+  }
+  .lp-top {
+    padding: 10px 16px;
+  }
+  .lp-top-nav {
+    display: none;
+  }
+  .lp-hero {
+    padding: 28px 16px;
+  }
+  .lp-main {
+    padding: 0 16px 16px;
+  }
+}
+
+@media print {
+  .lp-aside,
+  .lp-top-nav,
+  .lp-login,
+  .lp-tabs {
+    display: none;
+  }
+}
