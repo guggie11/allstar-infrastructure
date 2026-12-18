@@ -110,7 +110,7 @@ Susunan menu sedikit berbeda antarpapan. Itu wajar untuk desain dan perlu dikunc
 
 1. **Model level dan disiplin.**
    - PRD v1.3 F-13b menetapkan disiplin *Speed, Slalom* dan level *Pemula/Menengah/Mahir*. Papan 07 memakai filter itu.
-   - Papan 09–11 memakai **level kelas L1–L5** (Swift, Canopus 1–3, Sirius) dalam kelompok **Beginner/Elite/Pro**, ditambah master **Kategori** (Beginner, Classic Slalom, Speed Slalom, Battle Slide) dan **Program** (Reguler Weekday, Reguler Weekend, Privat, Street Rolling, Fun Holiday).
+   - Papan 13–15 memakai **level kelas L1–L5** (Swift, Canopus 1–3, Sirius) dalam kelompok **Beginner/Elite/Pro**, ditambah master **Kategori** (Beginner, Classic Slalom, Speed Slalom, Battle Slide) dan **Program** (Reguler Weekday, Reguler Weekend, Privat, Street Rolling, Fun Holiday).
    - Keputusan ini harus ada sebelum fase **A2 (Disiplin & Level)**.
 2. **Letak pengelolaan kategori kurikulum.**
    - A1 (sudah live) mengelolanya di *Kurikulum → Kategori* dalam bentuk kartu.
