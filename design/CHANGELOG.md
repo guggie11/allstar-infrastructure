@@ -12,6 +12,11 @@ File versi lama tidak pernah diubah atau dihapus.
 
 ---
 
+## v4 (18 Desember 2026)
+- File dari pemilik bernama *Allstar Akademi Inline Skate v2.html*. Disimpan sebagai v4 karena v3 sudah dipakai di repo ini; isinya lebih baru dari v3.
+- 17 papan. Baru: **Masuk**, **Daftar**, **Kebijakan privasi**, **Ketentuan layanan**, **Kelola iuran**. Berubah: Landing page (tautan dokumen legal di footer), Beranda atlet (kartu *Kurikulum dicapai*), Manajemen kelas (tata letak kartu level).
+- Arsip: [`versions/v4/`](versions/v4/). Selisih dengan PRD dan aplikasi dicatat di `DESIGN.md` §5 butir 5.
+
 ## v3 (16 Desember 2026)
 - File desain lengkap dari pemilik, berisi 12 papan: Landing page, Coming soon, Beranda atlet, Dashboard coach, Dashboard manajemen, Manajemen aset, Kurikulum, Komponen panel kurikulum, Manajemen kelas, Manajemen coach, Master data, Pelatihan studio.
 - Pertama kali disimpan di repo. Arsip: [`versions/v3/`](versions/v3/).
