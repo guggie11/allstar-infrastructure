@@ -17,7 +17,7 @@ Penomoran: **minor** (1.1 → 1.2) untuk penambahan/revisi fitur; **mayor** (1.x
 - Modul Pelatihan: F-31 Master data pelatihan, F-32 Kelola pelatihan, F-33 Pelatihan studio; struktur data TrainingDisciplines, TrainingTiers, ClassLevels, Venues, Programs, TrainingPlans.
 - Kategori kurikulum dikelola di Master data → Kurikulum.
 - Iuran program menunggu modul Keuangan.
-- Diputuskan pemilik 17 Des 2026 dari desain v3 (`design/DESIGN.md` §5).
+- Diputuskan pemilik 17 Des 2026 dari desain v3 (`DESIGN.md` §5, kini di repo allstar-design).
 - Arsip: [`versions/PRD_v1.3.md`](versions/PRD_v1.3.md).
 
 ## v1.3 — 16 Desember 2026
