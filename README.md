@@ -251,9 +251,11 @@ sudo certbot renew --dry-run
 
 Until launch, guests on https://allstarinlineskate.com only get the static page
 in `coming-soon/` (every path, including `/api`). The full app runs on
-https://dev.allstarinlineskate.com behind HTTP Basic Auth; `/api` is left out of
-Basic Auth because the app sends its own `Authorization: Bearer` header, and the
-API is already protected by app login. The dev host sends `X-Robots-Tag: noindex`.
+https://dev.allstarinlineskate.com, currently **open without Basic Auth** (owner's
+decision; re-lock by adding `auth_basic`/`auth_basic_user_file` to the dev server
+block, see the comment there). `/api` always stays out of Basic Auth because the
+app sends its own `Authorization: Bearer` header, and the API is protected by app
+login. The dev host sends `X-Robots-Tag: noindex`.
 
 Setup on the server, in this order:
 
@@ -280,7 +282,7 @@ in `allstar-backend/.env.prod` so email links (invitation, password reset) open
 the app.
 
 **Launch:** point the `allstarinlineskate.com` server block back at the app
-(the dev block minus Basic Auth), and switch `CORS_ORIGINS`/`FRONTEND_URL` back
+(the same as the dev block), and switch `CORS_ORIGINS`/`FRONTEND_URL` back
 to the apex domain.
 
 ### Running Tests
