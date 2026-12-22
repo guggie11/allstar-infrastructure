@@ -45,3 +45,14 @@ SMTP_PORT=1025
 ```bash
 docker compose -f docker-compose.prod.yml up -d
 ```
+
+## Backup
+
+Dua hal yang perlu dibackup sebelum deploy yang menyentuh data:
+
+- **Database:**
+  `docker compose -p allstar -f docker-compose.prod.yml exec -T db sh -c 'pg_dump -Fc -U "$POSTGRES_USER" "$POSTGRES_DB"' > ~/allstar-backups/db-<waktu>.dump`
+- **Dokumen & foto anak** (volume `uploads_data`, di container app `/app/var/private`; tidak ikut `pg_dump`):
+  `docker run --rm -v allstar_uploads_data:/data:ro alpine tar czf - -C /data . > ~/allstar-backups/uploads-<waktu>.tgz`
+
+Lalu `chmod 600` kedua file. Volume ini berisi data pribadi anak: jangan dipasang ke container lain, jangan disajikan sebagai file statis.
