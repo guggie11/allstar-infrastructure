@@ -251,9 +251,11 @@ sudo certbot renew --dry-run
 
 The full app runs on **https://allstarinlineskate.com**. `www`, the bare IP and any
 other Host redirect there, and the old development subdomain
-`dev.allstarinlineskate.com` returns `301` to the same path on the apex domain, so
-invitation and password-reset links sent before launch keep working. Sessions are
-host-bound cookies, so everyone signs in once more after the switch.
+`dev.allstarinlineskate.com` returns `308` (method and body kept) to the same path on
+the apex domain, so invitation and password-reset links sent before launch keep
+working. Sessions and the Google sign-up ticket are host-bound cookies, so everyone
+signs in once more after the switch, and anyone in the middle of "Daftar dengan
+Google" at that moment has to click Google again.
 
 `coming-soon/` now only serves the static `/privacy-policy`, `/terms-of-service`
 and `/legal.css` (Google requires them for Google sign-in); its `index.html` is no
