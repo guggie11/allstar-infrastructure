@@ -247,43 +247,31 @@ sudo certbot renew --dry-run
 `certbot.timer` renews automatically. Set `COOKIE_SECURE=true` in
 `allstar-backend/.env.prod`.
 
-### Coming Soon and the development subdomain
+### Domains (launched 1 January 2027)
 
-Until launch, guests on https://allstarinlineskate.com only get the static page
-in `coming-soon/` (every path, including `/api`). The full app runs on
-https://dev.allstarinlineskate.com, currently **open without Basic Auth** (owner's
-decision; re-lock by adding `auth_basic`/`auth_basic_user_file` to the dev server
-block, see the comment there). `/api` always stays out of Basic Auth because the
-app sends its own `Authorization: Bearer` header, and the API is protected by app
-login. The dev host sends `X-Robots-Tag: noindex`.
+The full app runs on **https://allstarinlineskate.com**. `www`, the bare IP and any
+other Host redirect there, and the old development subdomain
+`dev.allstarinlineskate.com` returns `308` (method and body kept) to the same path on
+the apex domain, so invitation and password-reset links sent before launch keep
+working. Sessions and the Google sign-up ticket are host-bound cookies, so everyone
+signs in once more after the switch, and anyone in the middle of "Daftar dengan
+Google" at that moment has to click Google again.
 
-Setup on the server, in this order:
+`coming-soon/` now only serves the static `/privacy-policy`, `/terms-of-service`
+and `/legal.css` (Google requires them for Google sign-in); its `index.html` is no
+longer used. The certificate (`--cert-name allstarinlineskate.com`) covers the apex,
+`www` and `dev`; keep `dev` in it while the redirect is needed.
 
-```bash
-# 1. Basic Auth file, outside the repo (override path with HTPASSWD_FILE).
-#    Create it BEFORE `docker compose up`: if the file is missing Docker mounts an
-#    empty directory instead, and every dev request fails with 500.
-mkdir -p ~/allstar-secrets
-printf 'allstar:%s\n' "$(openssl passwd -apr1 'choose-a-password')" > ~/allstar-secrets/htpasswd
-test -f ~/allstar-secrets/htpasswd
+`allstar-backend/.env.prod` must use the apex domain for `CORS_ORIGINS`,
+`FRONTEND_URL`, `GOOGLE_REDIRECT_URI`, `OAUTH_SUCCESS_REDIRECT` and
+`OAUTH_ERROR_REDIRECT`, and the Google OAuth client must list
+`https://allstarinlineskate.com/api/v1/auth/oauth/google/callback` as an
+authorized redirect URI (add it **before** switching `GOOGLE_REDIRECT_URI`).
 
-# 2. Deploy nginx (serves the ACME challenge for dev on port 80).
-docker compose -p allstar -f docker-compose.prod.yml up -d frontend
-
-# 3. DNS: A record dev -> server IP. Then add dev to the certificate (no downtime):
-sudo certbot certonly --webroot -w /var/www/certbot --cert-name allstarinlineskate.com \
-  -d allstarinlineskate.com -d www.allstarinlineskate.com -d dev.allstarinlineskate.com --expand
-```
-
-The countdown target (1 January 2027, 00:00 WIB) is in `coming-soon/index.html`.
-
-Use `https://dev.allstarinlineskate.com` for `CORS_ORIGINS` and `FRONTEND_URL`
-in `allstar-backend/.env.prod` so email links (invitation, password reset) open
-the app.
-
-**Launch:** point the `allstarinlineskate.com` server block back at the app
-(the same as the dev block), and switch `CORS_ORIGINS`/`FRONTEND_URL` back
-to the apex domain.
+Basic Auth (`HTPASSWD_FILE`, still mounted by compose) is not used by any server
+block. To lock a host again add `auth_basic "ALLSTAR"; auth_basic_user_file
+/etc/nginx/htpasswd;` to it, with `auth_basic off;` inside `location /api` (the app
+sends its own `Authorization: Bearer` header).
 
 ### Running Tests
 
